@@ -5,15 +5,20 @@ import json
 from datetime import datetime
 from enum import Enum
 import boto3
-from langchain_community.embeddings import BedrockEmbeddings, OpenAIEmbeddings, HuggingFaceEmbeddings
+from langchain_community.embeddings import BedrockEmbeddings, HuggingFaceEmbeddings
+from langchain_openai import OpenAIEmbeddings
 from utils.model_utils import get_huggingface_model_path
+import os
+import dotenv
+dotenv.load_dotenv()
 
+print(os.getenv("DASHSCOPE_API_KEY"))
 class EmbeddingProvider(str, Enum):
     """
     嵌入提供商枚举类，定义支持的嵌入模型提供商
     """
     OPENAI = "openai"
-    BEDROCK = "bedrock"
+    ollama = "ollama"
     HUGGINGFACE = "huggingface"
 
 class EmbeddingConfig:
@@ -57,11 +62,12 @@ class EmbeddingService:
         filename = input_data.get('metadata', {}).get('filename', '')  # 获取文件名
         
         # 批处理大小
-        BATCH_SIZE = 20
+        BATCH_SIZE = 10
         results = []
         
         # 如果是OpenAI，使用批处理
         if config.provider == EmbeddingProvider.OPENAI:
+          
             for i in range(0, len(chunks), BATCH_SIZE):
                 batch = chunks[i:i + BATCH_SIZE]
                 # 提取当前批次的文本内容
@@ -255,24 +261,101 @@ class EmbeddingFactory:
         异常:
             ValueError: 当提供商不支持时抛出
         """
-        if config.provider == EmbeddingProvider.BEDROCK:
-            bedrock_client = boto3.client(
-                service_name='bedrock-runtime',
-                region_name=config.aws_region,
-                aws_access_key_id=os.getenv('AWS_ACCESS_KEY_ID'),
-                aws_secret_access_key=os.getenv('AWS_SECRET_ACCESS_KEY')
-            )
-            return BedrockEmbeddings(
-                client=bedrock_client,
-                model_id=config.model_name
-            )
-            
+        # if config.provider == EmbeddingProvider.BEDROCK:
+        #     bedrock_client = boto3.client(
+        #         service_name='bedrock-runtime',
+        #         region_name=config.aws_region,
+        #         aws_access_key_id=os.getenv('AWS_ACCESS_KEY_ID'),
+        #         aws_secret_access_key=os.getenv('AWS_SECRET_ACCESS_KEY')
+        #     )
+        #     return BedrockEmbeddings(
+        #         client=bedrock_client,
+        #         model_id=config.model_name
+        #     )
+        if config.provider == EmbeddingProvider.ollama:
+            import requests
+
+            host = "192.168.1.119"
+            port = 11434
+            model_name = config.model_name
+
+            class ollamaEmbeddings:
+                def embed_query(self, text):
+                    resp = requests.post(
+                        f"http://{host}:{port}/v1/embeddings",
+                        json={"model": model_name, "input": text}
+                    )
+                    resp.raise_for_status()
+                    # 返回第一个 embedding
+                    return resp.json()["data"][0]["embedding"]
+
+                def embed_documents(self, texts):
+                    resp = requests.post(
+                        f"http://{host}:{port}/v1/embeddings",
+                        json={"model": model_name, "input": texts}
+                    )
+                    resp.raise_for_status()
+                    # 返回所有 embedding
+                    return [item["embedding"] for item in resp.json()["data"]]
+
+            # 直接使用 OllamaEmbeddings
+            # embeddings = ollamaEmbeddings()
+            return ollamaEmbeddings()
+            # 测试
+            # result = embeddings.embed_query("Hello world")
+            # print(result)
+
+        # elif config.provider == EmbeddingProvider.OPENAI:
+        #     return OpenAIEmbeddings(
+        #         # model=config.model_name,
+        #         # openai_api_key=os.getenv('OPENAI_API_KEY')
+        #         model=config.model_name,
+        #     # "text-embedding-v4",
+        #         api_key=os.getenv("DASHSCOPE_API_KEY"),  
+        #     # 以下是北京地域base-url，如果使用新加坡地域的模型，需要将base_url替换为：https://dashscope-intl.aliyuncs.com/compatible-mode/v1
+        #         base_url="https://dashscope.aliyuncs.com/compatible-mode/v1"    
+        #     )
         elif config.provider == EmbeddingProvider.OPENAI:
-            return OpenAIEmbeddings(
-                model=config.model_name,
-                openai_api_key=os.getenv('OPENAI_API_KEY')
+            from openai import OpenAI
+            
+            class OpenAIEmbeddingsWrapper:
+                def __init__(self, api_key, model_name, base_url=None):
+                    self.client = OpenAI(
+                        api_key=api_key,
+                        base_url=base_url  # 这里传入DashScope的兼容地址
+                    )
+                    self.model_name = model_name
+                
+                def embed_query(self, text):
+                    """嵌入单个文本"""
+                    response = self.client.embeddings.create(
+                        model=self.model_name,
+                        input=text  # 直接传入字符串
+                    )
+                    return response.data[0].embedding
+                
+                def embed_documents(self, texts):
+                    """嵌入文本列表"""
+                    # 确保texts是列表，这是API期望的格式
+                    if not isinstance(texts, list):
+                        texts = [texts]
+                    response = self.client.embeddings.create(
+                        model=self.model_name,
+                        input=texts  # 直接传入字符串列表
+                    )
+                    return [item.embedding for item in response.data]
+            
+            # 使用从环境变量读取的API Key和固定的DashScope基础URL
+            return OpenAIEmbeddingsWrapper(
+                api_key=os.getenv("DASHSCOPE_API_KEY"),
+                model_name=config.model_name,  # 例如 "text-embedding-v4"
+                base_url="https://dashscope.aliyuncs.com/compatible-mode/v1"
             )
             
+            # 测试一下
+            # test_embedding = embeddings.embed_query("test")
+            
+            return embeddings    
         elif config.provider == EmbeddingProvider.HUGGINGFACE:
             model_name = get_huggingface_model_path(config.model_name)
             return HuggingFaceEmbeddings(

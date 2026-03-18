@@ -15,11 +15,11 @@ const EmbeddingFile = () => {
 
   const modelOptions = {
     openai: [
-      { value: 'text-embedding-3-large', label: 'text-embedding-3-large' },
+      { value: 'text-embedding-v4', label: 'text-embedding-v4' },
       { value: 'text-embedding-3-small', label: 'text-embedding-3-small' }
     ],
-    bedrock: [
-      { value: 'cohere.embed-english-v3', label: 'cohere.embed-english-v3' },
+    ollama: [
+      { value: 'qwen3-embedding:latest', label: 'qwen3-embedding:latest' },
       { value: 'cohere.embed-multilingual-v3', label: 'cohere.embed-multilingual-v3' }
     ],
     huggingface: [
@@ -299,7 +299,7 @@ const EmbeddingFile = () => {
                 className="block w-full p-2 border rounded"
               >
                 <option value="openai">OpenAI</option>
-                <option value="bedrock">Bedrock</option>
+                <option value="ollama">ollama</option>
                 <option value="huggingface">HuggingFace</option>
               </select>
             </div>
