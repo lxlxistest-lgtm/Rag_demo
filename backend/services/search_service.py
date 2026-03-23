@@ -2,8 +2,8 @@ from typing import List, Dict, Any, Optional
 import logging
 from datetime import datetime
 from pymilvus import connections, Collection, utility
-from services.embedding_service import EmbeddingService
-from utils.config import VectorDBProvider, MILVUS_CONFIG
+from backend.services.embedding_service import EmbeddingService
+from backend.utils.config import VectorDBProvider, MILVUS_CONFIG
 import os
 import json
 

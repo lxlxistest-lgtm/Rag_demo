@@ -6,7 +6,7 @@ import logging
 from pathlib import Path
 from pymilvus import connections, utility
 from pymilvus import Collection, DataType, FieldSchema, CollectionSchema
-from utils.config import VectorDBProvider, MILVUS_CONFIG  # Updated import
+from backend.utils.config import VectorDBProvider, MILVUS_CONFIG  # Updated import
 from pypinyin import lazy_pinyin, Style
 
 logger = logging.getLogger(__name__)
