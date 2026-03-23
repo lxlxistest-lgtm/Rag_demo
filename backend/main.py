@@ -3,18 +3,18 @@ import json
 from datetime import datetime
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException, Body, Query, Request, Depends
 from fastapi.middleware.cors import CORSMiddleware
-from services.loading_service import LoadingService
-from services.chunking_service import ChunkingService
-from services.embedding_service import EmbeddingService, EmbeddingConfig
-from services.vector_store_service import VectorStoreService, VectorDBConfig
-from services.search_service import SearchService
-from services.parsing_service import ParsingService
+from backend.services.loading_service import LoadingService
+from backend.services.chunking_service import ChunkingService
+from backend.services.embedding_service import EmbeddingService, EmbeddingConfig
+from backend.services.vector_store_service import VectorStoreService, VectorDBConfig
+from backend.services.search_service import SearchService
+from backend.services.parsing_service import ParsingService
 import logging
 from enum import Enum
-from utils.config import VectorDBProvider
+from backend.utils.config import VectorDBProvider
 import pandas as pd
 from pathlib import Path
-from services.generation_service import GenerationService
+from backend.services.generation_service import GenerationService
 from typing import List, Dict, Optional
 
 # 设置日志

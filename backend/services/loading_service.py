@@ -146,28 +146,31 @@ class LoadingService:
             logger.error(f"PyPDF error: {str(e)}")
             raise
     
-    def _load_with_unstructured(self, file_path: str, strategy: str = "fast", chunking_strategy: str = "basic", chunking_options: dict = None) -> str:
+    def _load_with_unstructured(
+        self, 
+        file_path: str, 
+        strategy: str = "fast", 
+        chunking_strategy: str = "basic", 
+        chunking_options: dict = None
+    ) -> str:
         """
-        使用unstructured库加载PDF文档。
-        适合需要更好的文档结构识别和灵活分块策略的场景。
-
-        参数:
-            file_path (str): PDF文件路径
-            strategy (str): 加载策略，默认'fast'
-            chunking_strategy (str): 分块策略，默认'basic'
-            chunking_options (dict): 分块选项配置
-
-        返回:
-            str: 提取的文本内容
+        使用unstructured库加载PDF文档，改进版：
+        - 支持保留页码
+        - 支持分块策略
+        - 输出 current_page_map
         """
         try:
+            if chunking_options is None:
+                chunking_options = {}
+
+            # strategy参数
             strategy_params = {
                 "fast": {"strategy": "fast"},
                 "hi_res": {"strategy": "hi_res"},
                 "ocr_only": {"strategy": "ocr_only"}
-            }            
-         
-            # Prepare chunking parameters based on strategy
+            }
+
+            # chunking参数
             chunking_params = {}
             if chunking_strategy == "basic":
                 chunking_params = {
@@ -183,57 +186,49 @@ class LoadingService:
                     "combine_text_under_n_chars": chunking_options.get("combineTextUnderNChars", 2000),
                     "multipage_sections": chunking_options.get("multiPageSections", False)
                 }
-            
-            # Combine strategy parameters with chunking parameters
+
             params = {**strategy_params.get(strategy, {"strategy": "fast"}), **chunking_params}
-            
+
             elements = partition_pdf(file_path, **params)
-            
-            # Add debug logging
-            for elem in elements:
-                logger.debug(f"Element type: {type(elem)}")
-                logger.debug(f"Element content: {str(elem)}")
-                logger.debug(f"Element dir: {dir(elem)}")
-            
+
+            # 构建 text_blocks，保留 page 和 metadata
             text_blocks = []
             pages = set()
-            
+
             for elem in elements:
-                metadata = elem.metadata.__dict__
-                page_number = metadata.get('page_number')
-                
-                if page_number is not None:
-                    pages.add(page_number)
-                    
-                    # Convert element to a serializable format
-                    cleaned_metadata = {}
-                    for key, value in metadata.items():
-                        if key == '_known_field_names':
+                page_number = getattr(elem.metadata, "page_number", None)
+                if page_number is None:
+                    page_number = 1
+                pages.add(page_number)
+
+                # 处理 metadata 可序列化
+                metadata = {}
+                if hasattr(elem, "metadata") and elem.metadata:
+                    for k, v in elem.metadata.__dict__.items():
+                        if k == "_known_field_names":
                             continue
-                        
                         try:
-                            # Try JSON serialization to test if value is serializable
-                            json.dumps({key: value})
-                            cleaned_metadata[key] = value
-                        except (TypeError, OverflowError):
-                            # If not serializable, convert to string
-                            cleaned_metadata[key] = str(value)
-                    
-                    # Add additional element information
-                    cleaned_metadata['element_type'] = elem.__class__.__name__
-                    cleaned_metadata['id'] = str(getattr(elem, 'id', None))
-                    cleaned_metadata['category'] = str(getattr(elem, 'category', None))
-                    
-                    text_blocks.append({
-                        "text": str(elem),
-                        "page": page_number,
-                        "metadata": cleaned_metadata
-                    })
-            
+                            json.dumps({k: v})
+                            metadata[k] = v
+                        except Exception:
+                            metadata[k] = str(v)
+
+                metadata["element_type"] = elem.__class__.__name__
+                metadata["category"] = getattr(elem, "category", None)
+                metadata["id"] = str(getattr(elem, "id", None))
+
+                text_blocks.append({
+                    "text": str(elem),
+                    "page": page_number,
+                    "metadata": metadata
+                })
+
             self.total_pages = max(pages) if pages else 0
             self.current_page_map = text_blocks
+
+            # 返回全文
             return "\n".join(block["text"] for block in text_blocks)
-            
+
         except Exception as e:
             logger.error(f"Unstructured error: {str(e)}")
             raise
@@ -291,17 +286,60 @@ class LoadingService:
             else:
                 doc_name = f"{base_name}_{loading_method}_{timestamp}"
             
+            # 转换chunks格式以匹配目标格式
+            formatted_chunks = []
+            for idx, chunk in enumerate(chunks, 1):
+                # 如果chunk已经是字典格式，检查是否包含所需字段
+                if isinstance(chunk, dict):
+                    # 如果chunk有'text'字段，将其重命名为'content'
+                    content = chunk.get('text', chunk.get('content', ''))
+                    page_number = chunk.get('page', chunk.get('metadata', {}).get('page_number', 1))
+                    
+                    # 计算单词数量
+                    word_count = len(content.split())
+                    
+                    formatted_chunk = {
+                        "content": content,
+                        "metadata": {
+                            "chunk_id": idx,
+                            "page_number": page_number,
+                            "page_range": str(page_number),
+                            "word_count": word_count
+                        }
+                    }
+                    
+                    # 添加其他可能的元数据字段
+                    if 'metadata' in chunk:
+                        # 合并额外的元数据
+                        for key, value in chunk['metadata'].items():
+                            if key not in ['page_number']:  # 已经处理过的字段跳过
+                                formatted_chunk['metadata'][key] = value
+                else:
+                    # 如果chunk是字符串，创建默认格式
+                    word_count = len(str(chunk).split())
+                    formatted_chunk = {
+                        "content": str(chunk),
+                        "metadata": {
+                            "chunk_id": idx,
+                            "page_number": 1,  # 默认第一页
+                            "page_range": "1",
+                            "word_count": word_count
+                        }
+                    }
+                
+                formatted_chunks.append(formatted_chunk)
+            
             # 构建文档数据结构，确保所有值都是可序列化的
             document_data = {
                 "filename": str(filename),
-                "total_chunks": int(len(chunks)),
+                "total_chunks": int(len(formatted_chunks)),
                 "total_pages": int(metadata.get("total_pages", 1)),
                 "loading_method": str(loading_method),
                 "loading_strategy": str(strategy) if loading_method == "unstructured" and strategy else None,
                 "chunking_strategy": str(chunking_strategy) if loading_method == "unstructured" and chunking_strategy else None,
                 "chunking_method": "loaded",
                 "timestamp": datetime.now().isoformat(),
-                "chunks": chunks
+                "chunks": formatted_chunks
             }
             
             # 保存到文件

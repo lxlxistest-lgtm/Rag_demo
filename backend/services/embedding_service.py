@@ -7,7 +7,7 @@ from enum import Enum
 import boto3
 from langchain_community.embeddings import BedrockEmbeddings, HuggingFaceEmbeddings
 from langchain_openai import OpenAIEmbeddings
-from utils.model_utils import get_huggingface_model_path
+from backend.utils.model_utils import get_huggingface_model_path
 import os
 import dotenv
 dotenv.load_dotenv()
