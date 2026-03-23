@@ -144,8 +144,11 @@ class GenerationService:
                 if not api_key:
                     raise ValueError("OpenAI API key not provided")
                     
-            client = OpenAI(api_key=api_key)
-            
+            client = OpenAI(api_key=api_key)(
+                
+                base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+                model="text-embedding-v4"
+            )
             messages = [
                 {"role": "system", "content": "You are a helpful assistant. Use the provided context to answer the question."},
                 {"role": "user", "content": f"Context: {context}\n\nQuestion: {query}"}
@@ -192,8 +195,11 @@ class GenerationService:
                     raise ValueError("DeepSeek API key not provided")
                     
             client = OpenAI(
-                api_key=api_key,
-                base_url="https://api.deepseek.com"
+                api_key=os.getenv("DASHSCOPE_API_KEY"), 
+                # base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+                base_url="http://192.168.1.119:11434/v1"
+
+
             )
             
             messages = [
@@ -202,7 +208,8 @@ class GenerationService:
             ]
             
             response = client.chat.completions.create(
-                model=self.models["deepseek"][model_name],
+                # model="qwen3.5-plus",
+                model="qwen3:14b",
                 messages=messages,
                 max_tokens=512,
                 stream=False
