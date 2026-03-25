@@ -8,6 +8,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 import torch
 from openai import OpenAI
 import requests
+import time
 from utils.model_utils import get_huggingface_model_path
 
 # 设置环境变量以启用 Apple Silicon (MPS) 回退到 CPU (当遇到不支持的操作时会自动回退到 CPU 执行)
@@ -91,6 +92,7 @@ class GenerationService:
             生成的回答文本
         """
         try:
+            start_time = time.time()
             model, tokenizer = self._load_huggingface_model(model_name)
             
             # 构建提示
@@ -113,6 +115,11 @@ class GenerationService:
             )
             
             response = tokenizer.decode(outputs[0], skip_special_tokens=True)
+            end_time = time.time()
+            
+            inference_time = end_time - start_time
+            logger.info(f"HuggingFace generation inference time: {inference_time:.2f} seconds")
+            
             return response.split("回答：")[-1].strip()
             
         except Exception as e:
@@ -139,6 +146,7 @@ class GenerationService:
             生成的回答文本
         """
         try:
+            start_time = time.time()
             if not api_key:
                 api_key = os.getenv("OPENAI_API_KEY")
                 if not api_key:
@@ -160,6 +168,10 @@ class GenerationService:
                 temperature=0.7,
                 max_tokens=512
             )
+            
+            end_time = time.time()
+            inference_time = end_time - start_time
+            logger.info(f"OpenAI generation inference time: {inference_time:.2f} seconds")
             
             return response.choices[0].message.content.strip()
             
@@ -189,6 +201,7 @@ class GenerationService:
             生成的回答文本，对于推理模型可能包含思维过程
         """
         try:
+            start_time = time.time()
             if not api_key:
                 api_key = os.getenv("DEEPSEEK_API_KEY")
                 if not api_key:
@@ -214,6 +227,10 @@ class GenerationService:
                 max_tokens=512,
                 stream=False
             )
+            
+            end_time = time.time()
+            inference_time = end_time - start_time
+            logger.info(f"DeepSeek generation inference time: {inference_time:.2f} seconds")
             
             # 如果是推理模型，处理思维链输出
             if model_name == "deepseek-r1":
@@ -261,6 +278,9 @@ class GenerationService:
                 for i, result in enumerate(search_results)
             ])
             
+            # 记录开始时间
+            start_time = time.time()
+            
             # 根据不同提供商生成回答
             if provider == "huggingface":
                 response = self._generate_with_huggingface(model_name, query, context)
@@ -271,6 +291,9 @@ class GenerationService:
             else:
                 raise ValueError(f"Unsupported provider: {provider}")
                 
+            # 计算总推理时间
+            total_inference_time = time.time() - start_time
+            
             # 准备保存的结果
             result = {
                 "query": query,
@@ -278,7 +301,8 @@ class GenerationService:
                 "provider": provider,
                 "model": model_name,
                 "response": response,
-                "context": search_results
+                "context": search_results,
+                "inference_time": total_inference_time
             }
             
             # 生成文件名并保存
@@ -291,7 +315,8 @@ class GenerationService:
                 
             return {
                 "response": response,
-                "saved_filepath": filepath
+                "saved_filepath": filepath,
+                "inference_time": total_inference_time
             }
             
         except Exception as e:
