@@ -107,7 +107,11 @@ const Generation = () => {
 
       const data = await response.json();
       setResponse(data.response);
-      setStatus(`生成完成！结果已保存至: ${data.saved_filepath}`);
+      if (data.inference_time !== undefined) {
+        setStatus(`Generation time: ${data.inference_time.toFixed(2)}秒，结果保存至：${data.saved_filepath}`);
+      } else {
+        setStatus(`生成完成！结果已保存至: ${data.saved_filepath}`);
+      }
     } catch (error) {
       console.error('Generation error:', error);
       setStatus(`生成失败: ${error.message}`);

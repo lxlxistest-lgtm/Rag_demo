@@ -6,6 +6,7 @@ from services.embedding_service import EmbeddingService
 from utils.config import VectorDBProvider, MILVUS_CONFIG
 import os
 import json
+from sentence_transformers import CrossEncoder
 
 logger = logging.getLogger(__name__)
 
@@ -76,6 +77,49 @@ class SearchService:
         finally:
             connections.disconnect("default")
 
+    def rerank_results(self, results: List[Dict[str, Any]], query: str, model_name: str = "cross-encoder/ms-marco-MiniLM-L-6-v2") -> List[Dict[str, Any]]:
+        """
+        使用交叉编码器对搜索结果进行重排序
+        
+        Args:
+            results: 搜索结果列表
+            query: 查询字符串
+            model_name: 用于重排序的交叉编码器模型名称
+            
+        Returns:
+            重排序后的结果列表
+        """
+        if not results:
+            return results
+            
+        # 初始化交叉编码器模型
+        try:
+            cross_encoder = CrossEncoder(model_name)
+        except Exception as e:
+            logger.warning(f"Failed to load cross-encoder model: {e}. Using original order.")
+            return results
+        
+        # 准备查询和文档对
+        query_doc_pairs = [(query, result["text"]) for result in results]
+        
+        # 计算相关性得分
+        scores = cross_encoder.predict(query_doc_pairs)
+        
+        # 将得分添加到结果中
+        for i, score in enumerate(scores):
+            results[i]["cross_encoder_score"] = float(score)
+        
+        # 按交叉编码器得分降序排序
+        reranked_results = sorted(results, key=lambda x: x["cross_encoder_score"], reverse=True)
+        
+        # 记录重排序前后的顺序变化
+        original_order = [result["metadata"]["source"] for result in results]
+        reranked_order = [result["metadata"]["source"] for result in reranked_results]
+        logger.info(f"Original order: {original_order}")
+        logger.info(f"Re-ranked order: {reranked_order}")
+        
+        return reranked_results
+
     def save_search_results(self, query: str, collection_id: str, results: List[Dict[str, Any]]) -> str:
         """
         保存搜索结果到JSON文件
@@ -123,7 +167,9 @@ class SearchService:
                     top_k: int = 3, 
                     threshold: float = 0.7,
                     word_count_threshold: int = 20,
-                    save_results: bool = False) -> Dict[str, Any]:
+                    save_results: bool = False,
+                    use_rerank: bool = False,
+                    rerank_model: str = "cross-encoder/ms-marco-MiniLM-L-6-v2") -> Dict[str, Any]:
         """
         执行向量搜索
         
@@ -241,7 +287,14 @@ class SearchService:
                             }
                         })
 
-            response_data = {"results": processed_results}
+            # 根据参数决定是否应用重排序
+            if use_rerank:
+                logger.info(f"Applying re-ranking with model: {rerank_model}")
+                reranked_results = self.rerank_results(processed_results, query, rerank_model)
+                response_data = {"results": reranked_results}
+            else:
+                logger.info("Skipping re-ranking, returning original order")
+                response_data = {"results": processed_results}
             
             # 添加详细的保存逻辑日志
             logger.info(f"Preparing to handle save_results (flag: {save_results})")

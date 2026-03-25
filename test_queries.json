@@ -1,0 +1,10 @@
+[
+  {
+    "query": "was ist minimaler Reifendruck?",
+    "relevant_docs": [
+      {"source": "2026-id-4-german.pdf", "page": 649},
+      {"source": "2026-id-4-german.pdf", "page": 648},
+      {"source": "2026-id-4-german.pdf", "page": 652}
+    ]
+  }
+]

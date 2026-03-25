@@ -1,0 +1,130 @@
+{
+  "query": "minimum reifendruck",
+  "timestamp": "2026-03-25T17:30:38.163651",
+  "provider": "deepseek",
+  "model": "deepseek-v3",
+  "response": "<think>\nOkay, let's see. The user is asking \"minimum reifendruck\" which translates to \"minimum tire pressure.\" I need to figure out the answer based on the provided sources.\n\nLooking through the sources, Source 1 mentions \"maximale Luftdruck\" (maximum air pressure) as 51 psi or 3.51 bar. But the user is asking about the minimum. Hmm, none of the sources explicitly state the minimum tire pressure. \n\nWait, maybe there's a standard recommendation even if it's not in the sources. Usually, minimum tire pressure is around 20-30 psi, but that's general knowledge. However, the user might be expecting an answer based on the provided texts. Since the sources don't specify the minimum, I should check again.\n\nSource 5 talks about \"richtigen Fahrweise\" (correct driving style) and mentions \"maximalen Luftdruck\" again, but again, not the minimum. Source 6 discusses \"Strom sparen\" (saving energy) and reducing energy consumption, but that's more about driving habits than tire pressure. \n\nWait, maybe in the context of tire wear and energy consumption, but the specific minimum value isn't given. The user's question is about the minimum, but the sources only mention the maximum. So, perhaps the answer is that the sources don't specify the minimum, but typically, the minimum is around 20-30 psi. However, since the user provided German sources, maybe there's a standard in the context of Volkswagen vehicles. \n\nLooking at Source 13, it mentions \"Volkswagen Original Reifen\" (Volkswagen original tires), but again, no specific minimum. Maybe the answer is that the provided sources do not mention the minimum tire pressure, only the maximum (350 kPa or 51 psi). Therefore, the user should refer to the vehicle manual or manufacturer's recommendations for the correct minimum pressure. \n\nAlternatively, if the user is asking about the minimum based on typical automotive guidelines, I can mention that, but the sources don't cover that. So, the safest answer is that the minimum tire pressure isn't specified in the provided sources, and they only mention the maximum. The user should consult their vehicle's documentation for precise values.\n</think>\n\nDie genannten Quellen (1 bis 8) beziehen sich hauptsächlich auf Fahrzeugeigenschaften, Elektromobilität, W",
+  "context": [
+    {
+      "text": "Reifendruckschild am Fahrzeug\nDas Schild gibt den richtigen Reifendruck für freigegebene Reifen an und befindet sich entweder an der Fahrertürsäule → Abb. 1 oder\nauf der Innenseite der Batterieladeklappe.\nAbb. 1 An der Fahrertürsäule: Reifendruckschild (alternativ auf der\nInnenseite der Batterieladeklappe).\nAbb. 2 Symbole auf dem Reifendruckschild.\nA\nReifendruck für die Reifen der Vorderachse.\nB\nReifendruck für die Reifen der Hinterachse.\n1\nHinweis: Reifendruck am kalten Reifen prüfen.\n2\nReifendruck bei Teilbeladung.\n3\nFahrzeugabhängig: Komfort-Reifendruck bei Teilbeladung.\n4\nReifendruck bei voller Beladung.\nFahrzeugabhängig kann das Aussehen des Schilds abweichen. Es können zusätzliche Reifengrößen enthalten sein, die für Ihr\nspezifisches Fahrzeug nicht freigegeben sind. Die für Ihr Fahrzeug freigegebenen Reifengrößen entnehmen Sie dem Fahrzeugschein\noder der EG-Übereinstimmungsbescheinigung (CoC-Papier) oder fragen Sie einen Volkswagen Partner.\nKomfort-Reifendruck\nFahrzeugabhängig kann das Schild einen Komfort-Reifendruck enthalten → Abb. 2. Der Komfort-Reifendruck erlaubt es, den\nFahrkomfort zu erhöhen. Beim Fahren mit Komfort-Reifendruck kann sich der Energieverbrauch erhöhen.",
+      "score": 0.4253010153770447,
+      "metadata": {
+        "source": "2026-id-4-german.pdf",
+        "page": "638",
+        "chunk": 635,
+        "total_chunks": 768,
+        "page_range": "638",
+        "embedding_provider": "openai",
+        "embedding_model": "text-embedding-v4",
+        "embedding_timestamp": "2026-03-23T17:33:41.914272"
+      },
+      "cross_encoder_score": 6.055973052978516
+    },
+    {
+      "text": "Reifendruck prüfen\nFalscher Reifendruck wirkt sich ungünstig auf das Fahrverhalten aus und führt zu erhöhtem Verschleiß oder sogar zum Platzen des\nReifens → \n. Vor allem bei hohen Geschwindigkeiten ist der richtige Reifendruck besonders wichtig.\n—Reifendruck mindestens einmal monatlich prüfen.\n—Reifendruck nur am kalten Reifen prüfen. Der angegebene Reifendruck gilt für einen kalten Reifen. Der Reifendruck ist bei warmen\nReifen höher als bei kalten Reifen. Deshalb niemals Luft aus einem warmen Reifen entweichen lassen, um den Reifendruck\nanzupassen.\n—Reifendruck immer dem Beladungszustand anpassen → Abb. 2.\n—Nach dem Anpassen der Reifendrücke immer die Kappen auf die Ventile schrauben und die Informationen zum Reifendruck-\nÜberwachungssystem beachten.\n—Immer den auf dem Schild angegebenen Reifendruck verwenden. Niemals den maximalen Reifendruck überschreiten, der auf der\nFlanke des Reifens angegeben ist.\n— Wenn die Reifengröße der montierten Reifen von der Angabe auf dem Typschild oder dem Reifendruckschild abweicht, muss der\nkorrekte Reifendruck ermittelt werden.",
+      "score": 0.3970388174057007,
+      "metadata": {
+        "source": "2026-id-4-german.pdf",
+        "page": "637",
+        "chunk": 634,
+        "total_chunks": 768,
+        "page_range": "637",
+        "embedding_provider": "openai",
+        "embedding_model": "text-embedding-v4",
+        "embedding_timestamp": "2026-03-23T17:33:41.914270"
+      },
+      "cross_encoder_score": 6.538626670837402
+    },
+    {
+      "text": "Genehmigungsnummern\n \nCertificates / Certificados / Certificats / Сертифікати / Цертификате / \n \n / \n / 인증서\n \nWeitere Einträge unter / More entries at / Más entradas en / Mais entradas em / Plus d’entrées sur / Більше записів на / Више уноса\nна / その\nのエントリ / \n / 더 많은 항목 :\nwww.volkswagen.com/generalinfo\n \nRepública Argentina\n \n C-17908, \n H-21901, \n H-21902, \n C-22292, \n H-26251,\n H-27278,\n C-26978,\n C-22036,\n H-27598,\n H-27726,\n H-\n22390,\n H-22391,\n H-22794,\n H-22793,\n C-15806,\n C-15807,\n H-22757,\n H-27976,\n C-23301,\n C-23466, \n H-23129,\n H-27923, \n H-15700, \n H-22961, \n C-23301, \n C-23466, \n H-24102, \n H-16681, \n H-24262, \n H-24260, \nH-28016, \n H-24258, \n H-24470, \n H-24469, \n H-24442, \n H-28829, \n H-28830, \n H-24261, \n H-25893, \n H-27977, \n H-29401, \nH-\n17568, \nH-24892, \nH-17563, \nH-17567, \nH-17562, \n C-25101, \n C-25102, \n H-12804, \n H-21050, \n H-24931, \n H-\n20030, \n H-28774, \n H-28773, \n H-21050, \n C-21673, \n C-21672, \n H-28773, \n C-25803, \n H-25531, \n C-17604, \n C-\n30067, \n H-30374, \n H-28912, \n H-27594, \n H-29168, \n H-29314, \n H-29107, \n H-26251, \n H-21901\n H-30781, \n H-\n21902, \n H-21797, \n H-21798, \n H-25533, \n H-25097, \n C-17908, \n C-27899, \n H-21796, \n H-21624, \n C-26724, \n C-\n22292, \n H-22192, \n H-22363, \n H-22364, \n H-22191, \n H-22362, \n C-22394, \n H-27278, \n C-22181, \n H-27976, \n C-\n22181, \n H-27977, \n H-22302, \n H-22962, \n H-22856, \n H-22036, \n H-27899\n \nRépublique du Bénin\nAGREE PAR L’ARCEP BENIN\nNuméro d’agrément_Date d’agrément:\n016/ARCEP/SE/DJPC/DR/GU/2021, 018/ARCEP/SE/DR/DAJRC/GU/2019, , 069/ARCEP/SE/DR/DAJRC/GU/2019,\n073/ARCEP/SE/DR/DAJRC/GU/2019, 074/ARCEP/SE/DR/DAJRC/GU/2019, 075/ARCEP/SE/DAR/DJPC/GU/2020,\n114/ARCEP/SE/DR/DAJRC/GU/2017, 115/ARCEP/SE/DR/DAJRC/GU/2017, 115/ARCEP/SE/DR/DAJRC/GU/2019,\n121/ARCEP/SE/DR/DAJRC/GU/2019, 123/ARCEP/SE/DR/DAJRC/GU/2018, 124/ARCEP/SE/DR/DAJRC/GU/2018,\n124/ARCEP/SE/DR/DAJRC/GU/2019, 133/ARCEP/SE/DR/DAJRC/GU/2018, 137/ARCEP/SE/DR/DAJRC/GU/2019,\n138/ARCEP/SE/DR/DAJRC/GU/2019, 143/ARCEP/SE/DR/DAJRC/GU/2018, 165/ARCEP/SE/DR/DAJRC/GU/2018,\n166/ARCEP/SE/DR/DAJRC/GU/2018, 167/ARCEP/SE/DR/DAJRC/GU/2018, 171/ARCEP/SE/DJPC/DAR/GU/2020,\n173/ARCEP/SE/DR/DAJRC/GU/2018, 175/ARCEP/SE/DR/DAJRC/GU/2018, 176/ARCEP/SE/DR/DAJRC/GU/2018,\n177/ARCEP/SE/DR/DAJRC/GU/2018, 179/ARCEP/SE/DR/DAJRC/GU/2018, 209/ARCEP/SE/DR/DAJRC/GU/2019,\n211/ARCEP/SE/DR/DAJRC/GU/2019, 213/ARCEP/SE/DR/DAJRC/GU/2018, 216/ARCEP/SE/DR/DAJRC/GU/2018,\n316/ARCEP/SE/DJPC/DAR/GU/2020,065/ARCEP/SE/DJPC/DAR/GU/2021,016/ARCEP/SE/DJPC/DAR/GU/2021\n2018-149/ARCEP/PT/DAJRC/GU, 2018-150/ARCEP/PT/DAJRC/GU, 2020-274/ARCEP/PT/SE/DAF/DJPC/DAR/GU, 2021-\n069/ARCEP/PT/SE/DAF/DJPC/DAR/GU, 2021-097/ARCEP/PT/SE/DJPC/DAR/GU, 2022-019/ARCEP/PT/DAJRC/GU, 2022-\n286/ARCEP/PT/DAJRC/GU, 2022-287/ARCEP/PT/DAJRC/GU, 2023-034/ARCEP/PT/DJPC/DAR/DCT/GU, 2023-\n075/ARCEP/SE/DJPC/DAR/DCT/GU, 2023-072/ARCEP/SE/DJPC/DAR/DCT/GU, 2023-088/ARCEP/SE/DJPC/DAR/DCT/GU, 2023-\n118/ARCEP/SE/DJPC/DAR/DCT/GU, 2023-137/ARCEP/SE/DAR/DCT/GU, 2023-176/ARCEP/SE/DAR/DCT/GU, 2023-\n180/ARCEP/SE/DAR/DCT/GU, 2023-183/ARCEP/SE/DAR/DCT/GU, 2023-181/ARCEP/SE/DAR/DCT/GU, 2023-\n182/ARCEP/SE/DAR/DCT/GU, 2023-184/ARCEP/SE/DAR/DCT/GU, 2023-345/ARCEP/SE/DAR/DCT/GU, 2023-\n250/ARCEP/SE/DAR/DAR/GU, 2023-072/ARCEP/SE/DJPC/DAR/GU, 2023-283/ARCEP/SE/DAR/GU, 2023-281/ARCEP/SE/DAR/GU,\n2023-284/ARCEP/SE/DAR/GU, 2023-271/ARCEP/SE/DAR/GU, 2024-231, 2024-40, 2024-52, 2023-317 , 2024-282, 2024-118, 2024-\n117",
+      "score": 0.353545606136322,
+      "metadata": {
+        "source": "2026-id-4-german.pdf",
+        "page": "735",
+        "chunk": 732,
+        "total_chunks": 768,
+        "page_range": "735",
+        "embedding_provider": "openai",
+        "embedding_model": "text-embedding-v4",
+        "embedding_timestamp": "2026-03-23T17:34:28.299801"
+      },
+      "cross_encoder_score": -10.719738006591797
+    },
+    {
+      "text": "Malaysia\nCIDF15000490, CIDF15000578, CIDF17000143, MRR14F, ARS4-B, MIB3 OI\nRAAT/44A/0219/S(19-0487), RAAU/05C/0415/S(14-3022), RAAU/33C/1015/S(15-0535), RAAU/35C/1115/S(15-0536),\nRAAU/40C/1215/S(15-4937), RAAU/48C/0716/S(16-2025), RAAU/57A/0111/S(10-2112), RAAY/84A/0618/S(18-2241),\nRAAY/85A/0618/S(18-2242), RAAY/86A/0618/S(18-2378), RAAY/87A/0718/S(18-2596), RAAY/92A/1218/S(18-4731),\nRAAY/98A/0620/S(20-2103), RAFC/18A/0618/S(18-2470), RALM/22A/0315/S(15-0480), RALM/35A/0716/S(16-2324),\nRALM/43B/0221/S(21-0619), RALM/66A/0618/S(18-2468), RALM/67A/0618/S(18-2474), RALM/68A/0618/S(18-2473),\nRALM/69A/1018/S(18-3829), RALM/77A/0219/S(19-0174), RANI/26C/1215/S(15-4798, , , RANI/72B/0215/S(14-3024),\nRBEF/04A/0317/S(17-0584), RBEF/30A/0919/S(19-3760), RCCT/61D/0719/S(19-2714), , , RDDC/72A/0518/S(18-1697),\nRDDK/02B/0419/S(19-1401), RDDK/08A/0416/S(16-1233), RDDK/08B/0416/S(16-1233), RDDK/17A/0816/S(16-2023),\nRDDK/22A/1016/S(16-3306), , RDDK/68A/0418/S(18-1521), RDDK/69B/1220/S(20-5452), RDDS/27A/0319/S(19-1029),\nRDFX/09A/0821/S(21-4059), RDFX/10A/0921/S(21-4061), RDFX/11A/0921/S(21-4060), RFCL/09A/0218/S(18-0609),\nRFCL/13A/0618/S(18-2379), RFCL/14A/0618/S(18-2543), RFCL/15A/0718/S(18-2544), RFCL/18A/0718/S(18-2529),\nRFCL/19A/0718/S(18-2545), RFCL/20A/0718/S(18-2718), RFCL/21A/0718/S(18-2717), RCFL/22A/0818/S(18-3109),\nRFCL/23A/0818/S(18-3153), RCFL/24A/0818/S(18-3152), RFCL/26A/0918/S(18-3810), RFCL/27A/0918/S(18-3812),\nRFCL/28A/1018/S(18-3977), RFCL/30A/1018/S(18-4129), RFCL/31A/1018/S(18-3976), RFCL/33A/0619/S(19-2422),\nRFCL/34A/0619/S(19-2421), RFCL/35A/0719/S(19-2874), RFCL/41A/0220/S(20-0390), RFCL/42A/0220/S(20-0391),\nRFCL/44A/0320/S(20-1385), RFCP/36A/0321/S(21-1381), RFGF/05A/0519/S(19-2090), RGBZ/01A/0318/S(18-0918),\nRGBZ/03A/0320/S(20-1253), RGEZ/25A/0920/S(20-3544), RGEZ/31A/0421/S(21-1529), RGEZ/36A/0521/S(21-2216),\nRGIG/01A/0220/S(20-0593), RGIG/02A/0220/S(20-0591), RGLA/06A/1220/S(20-5384), RGNU/03A/0221/S(21-\n0560),RCCT/02G/1021/S(21-4512),RAQP/73A/1121/S(21-5209),RAQP/76A/1121/S(21-5310),RAQP/75A/1121/S(21-\n5309),RRCCT/19G/1121/S(21-4614),RFGF/05A/0519/S(19-2090),RALM/77A/0219/S(19-0174),RALM/54B/1221/S(21-\n5945),RALM/34A/0616/S(16-0899),RGLN/26A/0122/S(22-0336),RAQP/77A/0222/S(22-0908),RGEZ/45A/0322/S(22-\n1385),RAVG/39U/0616/S(16-1865),RCCT/46B/0317/S(17-0740),RCCT/47B/0317/S(17-0739),RCCT/64B/0517/S(17-0741),\nRAAU/40C/1215/S(15-4937),RAAU/57A/0111/S(10-2112), RAVG/39U/0616/S(16-1865), RDDK/23A/0916/S(16-3288),\nRAQP/84A/0822/S(22-3841), RBEF/30A/0919/S(19-3760), RAQP/84A/0922/S(22-4095), RAQP/88A/1022/S(22-4485),\nRALM/75B/1122/S(22-5510), RALM/74B/1122/S(22-5508), RALM/22A/0315/S(15-0480), RAQP/84A/0223/S(23-0548),\nRGLA/06A/1220/S(20-5384), RGIH/67A/0522/S(22-2480), RALM/90B/0323/S(23-0831), RALM/89B/0323/S(23-0830),\nRALM/90B/0323/S(23-0831), RFCP/23A/0323/S(23-1490), RALM/44A/0517/S(17-1383) RGLN/01A/0620/S(20-2413),\nRALM/20B/0820/S(20-3382), RALM/21B/0820/S(20-3381), RGLN/46A/0523/S(23-2144), RFCL/83A/0623/S(23-2566),\nRFCL/84A/0623/S(23-2507), RFCL/85A/0623/S(23-2508), RFCL/86A/0623/S(23-2693), RFCL/94A/0623/S(23-2789),\nRFCL/87A/0623/S(23-2595), RFCL/88A/0623/S(23-2694), RFCL/89A/0623/S(23-2684), RFCL/94A/0623/S(23-2789),\nRFCL/95A/0623/S(23-2791), RFCL/91A/0623/S(23-2786), RFCL/92A/0623/S(23-25787), RFCL/93A/0623/S(23-2788),\nRFCL/04C/0623/S(23-2911), RFCL/97A/0723/S(23-3079), RFCL/96A/0723/S(23-3078), RFCL/99A/0723/S(23-3077),\nRFCL/98A/0723/S(23-3076), RALM/33B/1120/S(20-4706), RAQP/07B/0823/S(23-3721), RAQP/06B/0823/S(23-3720),\nRDDK/75C/0223/S(23-0474), RDDK/74C/0223/S(23-0472), RGGY/20A/1222/S(22-5600), RGGL/38A/1023/S(23-4773),\nRGGK/39A/1023/S(23-4774), RGGK/40A/1023/S(23-4775), RGSC/06A/0723/S(23-3045), RGSC/07A/0723/S(23-3046),\nRFFK/06A/0522/S(22-2423), RGWQ/32A/0324/S(24-0892), RDDK/68A/0418/S(18-1521), RFBY/29A/0524/S(24-2032),\nRFBY/30A/0524/S(24-2033), RFBY/32A/0624/S(24-2578), RDDK/83A/1018/S(18-4152), RDDK/83A/1018/S(18-4153),\nRGEZ/72A/0824/S(24-3502), RDDK/62D/1024/S(24-4684), RAQP/75A/1121/S(21-5309), RFCP/45B/0225/S(25-0632) .\n \nKingdom of Morocco\nAGREE PAR L’ANRT MAROC",
+      "score": 0.34714335203170776,
+      "metadata": {
+        "source": "2026-id-4-german.pdf",
+        "page": "742",
+        "chunk": 739,
+        "total_chunks": 768,
+        "page_range": "742",
+        "embedding_provider": "openai",
+        "embedding_model": "text-embedding-v4",
+        "embedding_timestamp": "2026-03-23T17:34:28.299835"
+      },
+      "cross_encoder_score": -10.347505569458008
+    },
+    {
+      "text": "→ Abb. 1, Reifenbeschriftung (Beispiel), Bedeutung\n1\nProduktname\nIndividuelle Reifenbezeichnung des Herstellers.\n2\nDOT\nDer Reifen entspricht den gesetzlichen Anforderungen des Verkehrsministeriums der USA,\nzuständig für Reifensicherheitsnormen (Department of Transportation).\n3\nJHCO CHWS 2213\nReifen-Identifikationsnummer (TIN1)\n – eventuell nur auf der\nRadinnenseite) und\nHerstellungsdatum:\nJHCO CHWS\nKennbuchstabe des herstellenden Werks und\nAngaben des Reifenherstellers zur Reifengröße\nund zu Reifenmerkmalen.\n2213\nHerstellungsdatum: 22. Woche im Jahr 2013.\nInformationen für Endverbraucher über Vergleichswerte zu vorgegebenen Basisreifen (genormte Testverfahren) :\n4\nTREADWEAR 280\nRelative Lebenserwartung des Reifens, bezogen auf einen US-spezifischen Standardtest. Ein\nReifen mit der Angabe 280 nutzt sich 2,8 Mal langsamer ab als der Normreifen, der einen\nTreadwear-Wert von 100 aufweist. Die entsprechende Reifenleistung hängt von den\njeweiligen Nutzungsbedingungen ab und kann aufgrund des Fahrverhaltens, der Wartung,\nder unterschiedlichen Fahrbahnbeschaffenheit und der klimatischen Bedingungen merklich\nvon den Normwerten abweichen.\n5\nTRACTION AA\nNassbremsvermögen des Reifens (AA, A, B oder C). Das Nassbremsvermögen wird unter\nkontrollierten Bedingungen auf zertifizierten Teststrecken gemessen. Mit C gekennzeichnete\nReifen haben eine geringe Traktionsleistung. Der den Reifen zugeteilte Traktionswert stützt\nsich auf geradlinige Traktionstests und umfasst weder die Beschleunigung und\nSeitenführung noch Aquaplaning und Traktion unter Höchstbelastung.\n6\nTEMPERATURE A\nTemperaturfestigkeit des Reifens bei höheren Prüfstandsgeschwindigkeiten (A, B oder C).\nReifen der Kennungen A und B übertreffen die gesetzlichen Anforderungen. Die\nTemperaturbewertung stützt sich auf Reifen mit korrektem Luftdruck und schließt\nÜberdruck aus. Übermäßige Geschwindigkeit, unkorrekter Luftdruck und Überdruck können\nallein oder in Kombination einen Hitzeaufbau oder Reifenschäden hervorrufen.\n7\n88 H\nTragfähigkeitskennzahl → Traglast der Reifen und Geschwindigkeitskennbuchstabe\n→ Geschwindigkeitskennbuchstaben.\n8\nRotation und Pfeil\nKennzeichnung der Laufrichtung der Reifen → Laufrichtungsgebundene Reifen.\nOder: Outside\nKennzeichnung der Außenseite der Reifen → Asymmetrische Reifen.\n9\nMAX INFLATION\n350 KPA\n(51 psi/3,51 bar)\nUS-Begrenzung für den maximalen Luftdruck.\n10\nM+S oder M/S oder\nKennzeichnung für wintertaugliche Reifen (Matsch- und Schnee-Reifen) (→ Winterreifen).\nSpikereifen sind hinter dem S mit einem E gekennzeichnet.\n11\nTWI\nKennzeichnet die Position des Verschleißanzeigers (Tread Wear Indicator) (→ Profiltiefe und\nVerschleißanzeiger).\n12\nMarkenname, Logo\nHersteller.\n13\nKennzeichnung für Volkswagen Original Reifen (→ Räder und Reifen).\n14\nMade in Germany\nHerstellungsland.\n15\nLänderspezifische Kennzeichnung für China (China Compulsory Certification).\n16\n 023\nLänderspezifische Kennzeichnung für Brasilien.",
+      "score": 0.34499719738960266,
+      "metadata": {
+        "source": "2026-id-4-german.pdf",
+        "page": "673",
+        "chunk": 670,
+        "total_chunks": 768,
+        "page_range": "673",
+        "embedding_provider": "openai",
+        "embedding_model": "text-embedding-v4",
+        "embedding_timestamp": "2026-03-23T17:33:58.935945"
+      },
+      "cross_encoder_score": -1.1133043766021729
+    },
+    {
+      "text": "Wirtschaftliche Fahrweise\nMit der richtigen Fahrweise werden Verbrauch, Umweltbelastung und Verschleiß von Elektroantrieb, Bremsen und Reifen reduziert.\nNachfolgend finden Sie einige Tipps, die Umwelt und Ihren Geldbeutel entlasten.\nRekuperation nutzen\nDurch die Rekuperation kann die Energie des rollenden Fahrzeugs zum Laden der Hochvoltbatterie genutzt werden\n(→ Energierückgewinnung (Rekuperation)).\nRegelmäßig warten\nRegelmäßige Wartung ist die Voraussetzung für wirtschaftliches Fahren und erhöht die Lebensdauer des Fahrzeugs.\nUnnötigen Ballast entfernen\nWenn vor der Fahrt im Gepäckraum aufgeräumt wird und z. B. leere Getränkekisten oder nicht benötigte Kindersitze entfernt werden,\nkann der Energieverbrauch gesenkt werden.\nUm den Luftwiderstand des Fahrzeugs so niedrig wie möglich zu halten, An- und Aufbauten, wie Ski-, Fahrrad- und Dachgepäckträger\nnach dem Gebrauch abnehmen.\nStrom sparen\nKomfortverbraucher, wie die Klimaanlage oder die Scheibenheizung benötigen Energie aus der Hochvoltbatterie.\nWenn Sie die Reichweite des Fahrzeugs erhöhen wollen:\n—Im Sommer eine höhere und im Winter eine niedrigere Innenraumtemperatur einstellen. Bei hohen Außentemperaturen vor\nFahrtantritt lüften.\n—Bei externer Stromversorgung die Standklimatisierung nutzen.\n—Nicht benötigte Komfortverbraucher ausschalten.\nIhr Volkswagen Partner gibt Ihnen weitere Informationen zur richtigen Wartung und zu Ersatzteilen, die besonders\nenergieeffizient sind, z. B. neue Reifen.",
+      "score": 0.3436867892742157,
+      "metadata": {
+        "source": "2026-id-4-german.pdf",
+        "page": "257",
+        "chunk": 256,
+        "total_chunks": 768,
+        "page_range": "257",
+        "embedding_provider": "openai",
+        "embedding_model": "text-embedding-v4",
+        "embedding_timestamp": "2026-03-23T17:31:47.132023"
+      },
+      "cross_encoder_score": -4.752409934997559
+    },
+    {
+      "text": "Fahrstufenschalter\nIm Display des digitalen Kombi-Instruments und ausstattungsabhängig auf dem Fahrstufenschalter wird bei eingeschalteter\nZündung die eingelegte Fahrstufe angezeigt.\nFahrstufe auswählen\nAbb. 1 An der Lenksäule rechts: Fahrstufenschalter.\nUm aus der Neutralstellung   in eine Fahrstufe zu wechseln, folgende Handlungen ausführen:\n1. Bremspedal treten.\n2. Den Fahrstufenschalter in die gewünschte Richtung drehen → Abb. 1.\nStarke Rekuperation   ein- und ausschalten\nUm die starke Rekuperation   zu aktivieren, folgende Handlungen ausführen:\n1. Den Fahrstufenschalter aus der Stellung \n einmal nach vorn drehen → Abb. 1.\nDer Fahrstufenschalter federt dabei immer zurück.\n2. Um zurück in die Fahrstufe   zu wechseln, den Fahrstufenschalter erneut nach vorn drehen.\nBeschreibung der Fahrstufen\nDauerstellung für Vorwärtsfahrt - Der Elektroantrieb ist im Normal-Programm.\nWenn die ECO-Assistenz aktiviert ist, erfolgt eine automatische Rekuperation (→ Eco-Assistenz).\nStarke Rekuperation im Schubbetrieb (→ Energierückgewinnung (Rekuperation)).\nDer Elektroantrieb ist in der Neutralstellung. Es wird keine Kraft auf die Räder übertragen und der Bremseffekt des Elektroantriebs\nist nicht verfügbar.\nDer Rückwärtsgang ist eingeschaltet. Nur bei stehendem Fahrzeug einlegen.\nWenn im Rückwärtsgang eine Steigung befahren werden soll, kann der Rückwärtsgang abhängig vom Grad der Steigung und\ndes Beladungszustands nicht zur Verfügung stehen. Dies schützt wichtige Bauteile des Antriebs. Meldung im Kombi-\nInstrument beachten. Wenn möglich, das Fahrzeug so abstellen, dass vorwärts losgefahren werden kann.\nDie Hinterräder sind mechanisch gesperrt. Nur bei stehendem Fahrzeug einschalten .",
+      "score": 0.3408548831939697,
+      "metadata": {
+        "source": "2026-id-4-german.pdf",
+        "page": "241",
+        "chunk": 240,
+        "total_chunks": 768,
+        "page_range": "241",
+        "embedding_provider": "openai",
+        "embedding_model": "text-embedding-v4",
+        "embedding_timestamp": "2026-03-23T17:31:40.926718"
+      },
+      "cross_encoder_score": -9.249496459960938
+    },
+    {
+      "text": "Kriechfunktion\nWenn bei eingelegter Fahrstufe das Bremspedal gelöst wird, setzt sich das Fahrzeug mit einer geringen Geschwindigkeit in Bewegung.\nDadurch kann mit dem Fahrzeug durch dosiertes Bremsen langsamer und genauer angefahren werden, z. B. beim Rangieren. Die\neingestellte Fahrgeschwindigkeit ist abhängig von der Steigung und der Beladung des Fahrzeugs.\nBei aktiver Auto-Hold-Funktion wird die Kriechfunktion erst durch das Treten des Fahrpedals aktiviert.\nIm Gefälle fahren\nBeim Fahren im Gefälle sollte nach Möglichkeit mit Rekuperation gefahren werden (→ Energierückgewinnung (Rekuperation)).\nBergauf anhalten und anfahren\nWenn bergauf bei fahrbereitem Fahrzeug angehalten oder angefahren wird, sollte die Auto-Hold-Funktion verwendet werden (→ Auto-\nHold-Funktion).\nWenn in einer Steigung bei eingelegter Fahrstufe angehalten wird, muss das Fahrzeug immer durch Treten des Bremspedals oder durch\nEinschalten der elektronischen Parkbremse am Wegrollen gehindert werden. Erst beim Anfahren das Bremspedal loslassen.\nWARNUNG\nDas Einlegen einer falschen Fahrstufe kann zum Verlust der Fahrzeugkontrolle, zu einem Unfall und schweren Verletzungen führen.\n●Treten Sie niemals das Fahrpedal beim Einlegen einer Fahrstufe.\nWARNUNG\nSchnelles Beschleunigen oder das Ausschalten der ASR kann zu Traktionsverlust und Schleudern auf rutschigen Straßen führen,\nz. B. bei Nässe, Glätte oder verschmutzter Fahrbahn. Das kann zum Verlust der Fahrzeugkontrolle, zu Unfällen und schweren oder\ntödlichen Verletzungen führen.\n●Beschleunigen Sie nur schnell, wenn es die Sicht-, Wetter-, Fahrbahn- und Verkehrsverhältnisse zulassen und andere\nVerkehrsteilnehmer durch die Beschleunigung des Fahrzeugs und den Fahrstil nicht gefährdet werden.\n●Passen Sie immer die Fahrweise dem Verkehrsfluss an.\nWARNUNG\nEin unbeaufsichtigtes und fahrbereites Fahrzeug kann Unfälle und schwere Verletzungen verursachen.\n●Lassen Sie niemals das Fahrzeug in fahrbereitem Zustand unbeaufsichtigt.\n●Schalten Sie immer die Zündung aus.\n●Stellen Sie beim Abstellen oder Verlassen des Fahrzeugs immer sicher, dass die elektronische Parkbremse eingeschaltet ist.\n●Stellen Sie beim Verlassen des Fahrzeugs immer sicher, dass alle Türen, Fenster, die Heckklappe und die Frontklappe vollständig\ngeschlossen und verriegelt sind.\n●Halten Sie bei fahrbereitem Fahrzeug und eingelegter Fahrstufe \n oder  das Fahrzeug mit der Fußbremse.\n●Niemals in den Rückwärtsgang schalten, wenn sich das Fahrzeug bewegt.\nHINWEIS\nEin unsachgemäßer Umgang mit dem Elektroantrieb kann zu erhöhtem Verschleiß oder Beschädigungen führen.\n●Lassen Sie das Fahrzeug nur im Ausnahmefall in Fahrstufe   rollen (→ Informationen zu den Bremsen).\n●Halten Sie das Fahrzeug an Steigungen bei eingelegter Fahrstufe nicht durch das Treten des Fahrpedals, sondern treten Sie das\nBremspedal.",
+      "score": 0.3376845717430115,
+      "metadata": {
+        "source": "2026-id-4-german.pdf",
+        "page": "242",
+        "chunk": 241,
+        "total_chunks": 768,
+        "page_range": "242",
+        "embedding_provider": "openai",
+        "embedding_model": "text-embedding-v4",
+        "embedding_timestamp": "2026-03-23T17:31:44.363336"
+      },
+      "cross_encoder_score": -8.947467803955078
+    }
+  ],
+  "inference_time": 12.198613166809082
+}

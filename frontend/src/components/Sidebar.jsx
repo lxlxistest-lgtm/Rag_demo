@@ -18,8 +18,8 @@ const Sidebar = () => {
     <div className="w-64 bg-gray-800 h-screen fixed left-0 top-0">
       <div className="p-4">
         <img 
-          src="https://q6.itc.cn/q_70/images01/20240915/c60feb0f78bb42ebb916a4d92ecf660b.jpeg" 
-          alt="Logo" 
+          src="../assets/03.png" 
+          alt="RAG System Logo" 
           className="w-full mb-6 rounded"
         />
       </div>

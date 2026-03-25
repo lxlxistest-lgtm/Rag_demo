@@ -15,6 +15,8 @@ const Search = () => {
   const [selectedProvider, setSelectedProvider] = useState('milvus');
   const [wordCountThreshold, setWordCountThreshold] = useState(100);
   const [saveResults, setSaveResults] = useState(false);
+  const [useRerank, setUseRerank] = useState(false);
+  const [rerankModel, setRerankModel] = useState('cross-encoder/ms-marco-MiniLM-L-6-v2');
   const [status, setStatus] = useState('');
 
   // 加载向量数据库providers和collections
@@ -53,7 +55,9 @@ const Search = () => {
         top_k: topK,
         threshold,
         word_count_threshold: wordCountThreshold,
-        save_results: saveResults
+        save_results: saveResults,
+        use_rerank: useRerank,
+        rerank_model: rerankModel
       };
       
       console.log('发送搜索请求:', searchParams);
@@ -237,9 +241,40 @@ const Search = () => {
                 </label>
               </div>
 
+              <div className="mt-4">
+                <label className="flex items-center space-x-2 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={useRerank}
+                    onChange={(e) => {
+                      const newValue = e.target.checked;
+                      console.log('Use Rerank changed to:', newValue);
+                      setUseRerank(newValue);
+                    }}
+                    className="form-checkbox h-4 w-4 text-blue-600"
+                  />
+                  <span className="text-sm font-medium">Enable Re-ranking</span>
+                </label>
+              </div>
+
+              {useRerank && (
+                <div className="mt-2">
+                  <label className="block text-sm font-medium mb-1">Re-ranking Model</label>
+                  <select
+                    value={rerankModel}
+                    onChange={(e) => setRerankModel(e.target.value)}
+                    className="block w-full p-2 border rounded"
+                  >
+                    <option value="cross-encoder/ms-marco-MiniLM-L-6-v2">MS Marco MiniLM L-6 v2</option>
+                    <option value="cross-encoder/ms-marco-TinyBERT-L-2-v2">MS Marco TinyBERT L-2 v2</option>
+                    <option value="cross-encoder/ms-marco-MiniLM-L-2-v2">MS Marco MiniLM L-2 v2</option>
+                  </select>
+                </div>
+              )}
+
               <button 
                 onClick={() => {
-                  console.log('Search clicked with saveResults:', saveResults);
+                  console.log('Search clicked with saveResults:', saveResults, 'useRerank:', useRerank);
                   handleSearch();
                 }}
                 disabled={isSearching}

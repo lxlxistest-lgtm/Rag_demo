@@ -1,0 +1,10 @@
+[
+  {
+    "query": "was ist minimaler Reifendruck?",
+    "relevant_docs": [
+      {"source": "search__2026_id_4_german_ollama_20260313215205_20260325173302.json", "page": 1},
+      {"source": "search__2026_id_4_german_ollama_20260313215205_20260325173302.json", "page": 2}
+    ]
+
+  }
+]
